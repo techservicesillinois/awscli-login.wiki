@@ -14,7 +14,7 @@ Documentation can be found here:
 
 https://github.com/JohnPfeifer/duo-non-browser/wiki
 
--TODO Integrate this into the doc:-
+--TODO Integrate this into the doc:--
 
 **How to Use Shibboleth for Single Sign-On to the AWS Management Console**
 https://aws.amazon.com/blogs/security/how-to-use-shibboleth-for-single-sign-on-to-the-aws-management-console
