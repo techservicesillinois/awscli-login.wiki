@@ -1,5 +1,9 @@
 ## Windows
 
+Note: Details on installing and configuring C++ tools on Windows can be found [here](https://wiki.python.org/moin/WindowsCompilers).
+
++ Run `pip install --upgrade setuptools`
+
 + Microsoft C++ Build Tools is required. Download and install [here](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
 
 [Chocolatey](https://chocolatey.org/) is required for installing prerequisite packages.
