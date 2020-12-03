@@ -1,8 +1,10 @@
 ## Windows
 
++ Microsoft C++ Build Tools is required. Download and install [here](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
+
 [Chocolatey](https://chocolatey.org/) is required for installing prerequisite packages.
 
-- [Installing Chocolatey](https://chocolatey.org/docs/installation)
++ [Installing Chocolatey](https://chocolatey.org/docs/installation)
 
 #### After Installing Chocolatey
 + Install pyenv-win
