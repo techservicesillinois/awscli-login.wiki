@@ -28,4 +28,5 @@
 
 #### Install Python versions with Pyenv
 + Run `pyenv update` to update list of discoverable Python versions
-+ Run  'pyenv install 3.9.0'
++ Run `pyenv install 3.5.4`
++ Run `pyenv install 3.9.0`
