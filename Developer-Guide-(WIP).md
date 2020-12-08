@@ -26,7 +26,7 @@
 + You may need to add `C:\Program Files (x86)\GnuWin32\bin` to your user path
 + Restart your shell to pick up new PATH additions
 
-#### Install Python versions with Pyenv
-+ Run `pyenv update` to update list of discoverable Python versions
-+ Run `pyenv install 3.5.4`
-+ Run `pyenv install 3.9.0`
+#### Build project and run tests with Tox
++ Add C:\Users\{your_windows_user}\bin to your user path. This path will be used by the `make win-tox` command to run tests with tox.
++ Run `make` to build the project
++ Run `make win-tox` to install python versions and run tests with tox
