@@ -1,1 +1,1 @@
-Welcome to the aws-cli-saml-login wiki!
+Welcome to the awscli-login wiki!
