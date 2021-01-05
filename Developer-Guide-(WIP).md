@@ -25,6 +25,7 @@
   ```
 + You may need to add `C:\Program Files (x86)\GnuWin32\bin` to your user path
 + Restart your shell to pick up new PATH additions
++ Run `pyenv update` to make sure your list of installers is up-to-date
 
 #### Build project and run tests with Tox
 + Add C:\Users\{your_windows_user}\bin to your user path. This path will be used by the `make win-tox` command to run tests with tox.
