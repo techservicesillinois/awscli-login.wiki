@@ -18,19 +18,37 @@ $ docker run -it --rm python bash
     If you want to test the latest development release type:
 
     ```
-    (venv) $ pip install -i https://test.pypi.org/simple/ awscli-login
+    (venv) # pip install -i https://test.pypi.org/simple/ awscli-login
     ```
 
     If you need to test code that is checked out locally then type:
 
     ```
-    (venv) $ git clone -b feature/TEST_BRANCH https://github.com/YOUR_GIT_ID/awscli-login.git
-    (venv) $ cd awscli-login
-    (venv) $ pip install -e .
+    (venv) # git clone -b feature/TEST_BRANCH https://github.com/YOUR_GIT_ID/awscli-login.git
+    (venv) # cd awscli-login
+    (venv) # pip install -e .
     ```
+4. Enable plugin
+
+    If this is your first time installing the plugin then enable it in your `~/.aws/config` file by typing:
+    
+    ```
+    (venv) # aws configure set plugins.login awscli_login
+    ```
+
+3. Configure a test profile
+
+   You should configure a fresh test profile for use with the following test plan
+
+    ```
+    (venv) # 
+    ```
+
 ## Tests
 
 - [ ] No Internet
+      
+      Disable your internet connection.
 - [ ] Try bad urls for endpoint
 - [ ] Deny keyring access
 - [ ] Make ~/.aws-login unwritable and unreadable
