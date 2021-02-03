@@ -24,8 +24,8 @@ $ docker run -it --rm python bash
     If you need to test code that is checked out locally then type:
 
     ```
-    $ git clone -b feature/TEST_BRANCH https://github.com/YOUR_GIT_ID/awscli-login.git
-    $ cd awscli-login
+    (venv) $ git clone -b feature/TEST_BRANCH https://github.com/YOUR_GIT_ID/awscli-login.git
+    (venv) $ cd awscli-login
     (venv) $ pip install -e .
     ```
 ## Tests
