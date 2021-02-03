@@ -1,6 +1,6 @@
 ## Setup
 
-Below are instructions on how to install awscli-login for manual testing in a Unix environment. If you are performing testing on a Windows environment you may want to use a docker container for testing
+Below are instructions on how to install awscli-login for manual testing in a Unix environment. If you are performing testing on a Windows environment you may want to use a docker container for testing. All the instructions and examples below were tested in a Python docker container.
 
 ```
 $ docker run -it --rm python bash
@@ -8,10 +8,10 @@ $ docker run -it --rm python bash
 
 1. First install and activate a virtual environment
     ```
-    $ pip install virtualenv
-    $ virtualenv venv
-    $ source venv/bin/activate
-    (venv) $
+    # pip install virtualenv
+    # virtualenv venv
+    # source venv/bin/activate
+    (venv) #
     ```
 2. Install awscli-login
 
