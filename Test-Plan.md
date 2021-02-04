@@ -41,7 +41,7 @@ $ docker run -it --rm python bash
    You should configure a fresh test profile for use with the following test plan
 
     ```
-    (venv) # aws configure set test.region us-east-2
+    (venv) # aws --profile test configure set region us-east-2
     ```
 
 ## Tests
