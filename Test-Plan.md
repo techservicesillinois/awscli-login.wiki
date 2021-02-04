@@ -71,6 +71,8 @@ $ docker run -it --rm python bash
           "Account": "224588347132",
           "Arn": "arn:aws:sts::224588347132:assumed-role/ApplicationServicesAdmins/ddriddle@illinois.edu"
       }
+      ```
+
     - Logout and verify credentials no longer function
       ```
       (venv) # aws --profile test logout
@@ -78,18 +80,8 @@ $ docker run -it --rm python bash
 
       An error occurred (InvalidClientTokenId) when calling the GetCallerIdentity operation: The security token included in the request is invalid.
       ```
-* **No Internet**
-      
-      First disable your internet connection to your workstation. Then type:
 
-      ```
-      (venv) # aws logout --profile test
-      (venv) # aws login --profile test
-      Password: 
-      Factor: auto
-      HTTPSConnectionPool(host='shibboleth.illinois.edu', port=443): Max retries exceeded with url: /idp/profile/SAML2/SOAP/ECP (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f7465ed7580>: Failed to establish a new connection: [Errno -2] Name or service not known'))
-      ```
-* *Bad endpoint urls*
+* **Bad endpoint urls**
    
    Please be sure to provide a fake password with these tests.
    
@@ -103,10 +95,23 @@ $ docker run -it --rm python bash
    (venv) # aws login --profile test --ecp-endpoint-url https://google.com --password bar --factor auto 
    405 Client Error: Method Not Allowed for url: https://google.com/
    ```
-- [ ] Make ~/.aws-login unwritable and unreadable
-- [ ] Try all properties and flags:
+   - Unresolvable Hostname
+   (venv) # aws login --profile test --ecp-endpoint-url https://foo.illionis.edu  --password bar --factor auto
+HTTPSConnectionPool(host='foo.illionis.edu', port=443): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f92cfe2d490>: Failed to establish a new connection: [Errno -2] Name or service not known'))
+   ```
+* **Ensure all properties and flags work**
 
-TESTED  ARG                           PROPERTY
+Set all properties and flags to ensure they work as expected. Ensure that flags can override properties. To each with both good input and bad input to ensure a resonable error message is returned.
+
+| Property                  | Good data | Bad data | Argument               | Good data | Bad data | Override |
+| ------------------------- | --------- | -------- | ---------------------- | --------- | -------- | -------- |
+| ecp_endpoint_url          |           |          | --ecp-endpoint-url     |           |          |          |
+| http_header_passcode      |           |          | --http-header-passcode |           |          |          |
+
+
+
+
+
 PP      ecp-endpoint-url              +
 PP      username                      +
 PP      password                      +
