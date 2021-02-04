@@ -96,39 +96,31 @@ $ docker run -it --rm python bash
    405 Client Error: Method Not Allowed for url: https://google.com/
    ```
    - Unresolvable Hostname
+   ```
    (venv) # aws login --profile test --ecp-endpoint-url https://foo.illionis.edu  --password bar --factor auto
-HTTPSConnectionPool(host='foo.illionis.edu', port=443): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f92cfe2d490>: Failed to establish a new connection: [Errno -2] Name or service not known'))
+   HTTPSConnectionPool(host='foo.illionis.edu', port=443): Max retries exceeded with url: / (Caused by 
+   NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f92cfe2d490>: Failed to establish a new connection: [Errno -2] 
+   Name or service not known'))
    ```
 * **Ensure all properties and flags work**
 
-Set all properties and flags to ensure they work as expected. Ensure that flags can override properties. To each with both good input and bad input to ensure a resonable error message is returned.
+    Set all properties and flags to ensure they work as expected. Ensure that flags can override properties. To each with both good 
+ input and bad input to ensure a reasonable error message is returned.
 
-| Property                  | Good data | Bad data | Argument               | Good data | Bad data | Override |
-| ------------------------- | --------- | -------- | ---------------------- | --------- | -------- | -------- |
-| ecp_endpoint_url          |           |          | --ecp-endpoint-url     |           |          |          |
-| http_header_passcode      |           |          | --http-header-passcode |           |          |          |
-
-
-
-
-
-PP      ecp-endpoint-url              +
-PP      username                      +
-PP      password                      +
-PP      role-arn                      +
-PP      -                             enable_keyring (--ask-password)
-PP      factor                        +
-        PP  auto
-        PP  push
-        PP  passcode
-        FF  sms
-        PP  phone
-PP      passcode                      +
-PP      refresh                       +
-P-      verbose                       -
-PP      ask-password                  ? (enable_keyring)
--P      -                             force-refresh
-PP      duration                      +
-PP      disable-refresh               +
-PP      http_header_factor            +
-PP      http_header_passcode          +
+    | Property                  | Good data | Bad data | Argument               | Good data | Bad data | Override |
+    | ------------------------- | --------- | -------- | ---------------------- | --------- | -------- | -------- |
+    | ecp_endpoint_url          |           |          | --ecp-endpoint-url     |           |          |          |
+    | username                  |           |          | --username             |           |          |          |
+    | password                  |           |          | --password             |           |          |          |
+    | role_arn                  |           |          | --role-arn             |           |          |          |
+    | enable-keyring            |           |          | --ask-password         |           |          |          |
+    | factor                    |           |          | --factor               |           |          |          |
+    | passcode                  |           |          | --passcode             |           |          |          |
+    | disable_refresh           |           |          | --disable-refresh      |           |          |          |
+    | refresh                   |           |          | --refresh              |           |          |          |
+    | duration                  |           |          | --duratione            |           |          |          |
+    | http_header_factor        |           |          | --http-header-factor   |           |          |          |
+    | http_header_passcode      |           |          | --http-header-passcode |           |          |          |
+    | http_header_passcode      |           |          | --http-header-passcode |           |          |          |
+    |                           |           |          | --verbose              |           |          |   N/A    |
+    |                           |           |          | --force-refresh        |           |          |   N/A    |
