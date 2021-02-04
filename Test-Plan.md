@@ -42,6 +42,7 @@ $ docker run -it --rm python bash
 
     ```
     (venv) # aws --profile test configure set region us-east-2
+    (venv) # aws --profile test configure set cli_follow_urlparam off
     (venv) # aws --profile test login configure
     ECP Endpoint URL [None]: https://shibboleth.illinois.edu/idp/profile/SAML2/SOAP/ECP
     Username [None]: YOUR_NETID
@@ -88,9 +89,20 @@ $ docker run -it --rm python bash
       Factor: auto
       HTTPSConnectionPool(host='shibboleth.illinois.edu', port=443): Max retries exceeded with url: /idp/profile/SAML2/SOAP/ECP (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f7465ed7580>: Failed to establish a new connection: [Errno -2] Name or service not known'))
       ```
-
-- [ ] Try bad urls for endpoint
-- [ ] Deny keyring access
+* *Bad endpoint urls*
+   
+   Please be sure to provide a fake password with these tests.
+   
+   - Missing schema
+   ```
+   (venv) # aws login --profile test --ecp-endpoint-url foo.net --password bar --factor auto
+   Invalid URL 'foo.net': No schema supplied. Perhaps you meant http://foo.net?
+   ```
+   - Regular random website
+   ```
+   (venv) # aws login --profile test --ecp-endpoint-url https://google.com --password bar --factor auto 
+   405 Client Error: Method Not Allowed for url: https://google.com/
+   ```
 - [ ] Make ~/.aws-login unwritable and unreadable
 - [ ] Try all properties and flags:
 
