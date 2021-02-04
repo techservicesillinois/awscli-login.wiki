@@ -15,10 +15,10 @@ $ docker run -it --rm python bash
     ```
 2. Install awscli-login
 
-    If you want to test the latest development release type:
+    If you want to test the latest development release with production dependencies type:
 
     ```
-    (venv) # pip install -i https://test.pypi.org/simple/ awscli-login
+    (venv) # pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple awscli-login
     ```
 
     If you need to test code that is checked out locally then type:
