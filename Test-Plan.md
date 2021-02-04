@@ -51,27 +51,44 @@ $ docker run -it --rm python bash
     ```
 
 ## Tests
-- [ ] Happy path
 
-      First let's make sure things work in the simple case. You will only recieve a selection screen if you have access to more than one role.
+* **Basic usage**
 
+    First let's make sure things work in the simple case. You will only receive a selection screen if you have access to more than one role.
+    - Login using any factor that is handy
       ```
       (venv) # aws login --profile test
       Password: 
       Factor: auto
+      ```
+      
+    - Verify the credentials function
+      ```
       (venv) # aws --profile test sts get-caller-identity
       {
           "UserId": "AROAJXYHRY7CGHBN5NE3O:ddriddle@illinois.edu",
           "Account": "224588347132",
           "Arn": "arn:aws:sts::224588347132:assumed-role/ApplicationServicesAdmins/ddriddle@illinois.edu"
       }
+    - Logout and verify credentials no longer function
       ```
-- [ ] No Internet
+      (venv) # aws --profile test logout
+      (venv) # aws --profile test sts get-caller-identity
+
+      An error occurred (InvalidClientTokenId) when calling the GetCallerIdentity operation: The security token included in the request is invalid.
+      ```
+* **No Internet**
       
       First disable your internet connection to your workstation. Then type:
 
       ```
+      (venv) # aws logout --profile test
+      (venv) # aws login --profile test
+      Password: 
+      Factor: auto
+      HTTPSConnectionPool(host='shibboleth.illinois.edu', port=443): Max retries exceeded with url: /idp/profile/SAML2/SOAP/ECP (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f7465ed7580>: Failed to establish a new connection: [Errno -2] Name or service not known'))
       ```
+
 - [ ] Try bad urls for endpoint
 - [ ] Deny keyring access
 - [ ] Make ~/.aws-login unwritable and unreadable
