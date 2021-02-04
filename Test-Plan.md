@@ -42,13 +42,36 @@ $ docker run -it --rm python bash
 
     ```
     (venv) # aws --profile test configure set region us-east-2
+    (venv) # aws --profile test login configure
+    ECP Endpoint URL [None]: https://shibboleth.illinois.edu/idp/profile/SAML2/SOAP/ECP
+    Username [None]: YOUR_NETID
+    Enable Keyring [False]: 
+    Duo Factor [None]:    
+    Role ARN [None]:
     ```
 
 ## Tests
+- [ ] Happy path
 
+      First let's make sure things work in the simple case. You will only recieve a selection screen if you have access to more than one role.
+
+      ```
+      (venv) # aws login --profile test
+      Password: 
+      Factor: auto
+      (venv) # aws --profile test sts get-caller-identity
+      {
+          "UserId": "AROAJXYHRY7CGHBN5NE3O:ddriddle@illinois.edu",
+          "Account": "224588347132",
+          "Arn": "arn:aws:sts::224588347132:assumed-role/ApplicationServicesAdmins/ddriddle@illinois.edu"
+      }
+      ```
 - [ ] No Internet
       
-      Disable your internet connection.
+      First disable your internet connection to your workstation. Then type:
+
+      ```
+      ```
 - [ ] Try bad urls for endpoint
 - [ ] Deny keyring access
 - [ ] Make ~/.aws-login unwritable and unreadable
