@@ -1,5 +1,7 @@
 All changes should be submitted via a [pull request](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork) against master from a [fork](https://docs.github.com/en/free-pro-team@latest/github/getting-started-with-github/fork-a-repo). This guide gives details on how to run the unit tests locally using the Makefile or tox, and how to build and release the software.
 
+All notable changes to [awscli-login](https://pypi.org/project/awscli-login) should be documented in `CHANGELOG.rst`. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), but in reStructuredText format. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
 ## Dependencies
 
 Developing and testing the package requires a number of system and Python dependencies as documented below.
