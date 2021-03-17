@@ -125,13 +125,13 @@ Tox with pyenv can be used to the unit tests against multiple versions of Python
 
 + Run `make` to build and test the project with the default system Python
 + Run `make pyenv` to install multiple python versions as needed
-+ Run `make tox` to run tests with tox against all supported version of Python
++ Run `make tox` to run tests with tox against all supported versions of Python
 
 ### Windows
 
 + Run `make` to build and test the project with the default system Python
 + Run `make pyenv-win` to install multiple python versions as needed
-+ Run `make tox` to run tests with tox against all supported version of Python
++ Run `make tox` to run tests with tox against all supported versions of Python
 
 ## Local Releases
 
