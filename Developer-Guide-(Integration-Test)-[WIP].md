@@ -11,3 +11,4 @@
 - `find bats -type f | xargs -n1 dos2unix`
 - `dos2unix venv/Scripts/activate`
 - `source venv/Scripts/activate`
+  - this appears to hose `Cygwin`
