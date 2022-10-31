@@ -1,4 +1,6 @@
 - `choco install Cygwin`
+- `choco install cyg-get`
+- `cyg-get install make`
 - `git config --global core.autocrlf false`
 - `python -m venv venv`
 - `./venv/Scripts/activate`
