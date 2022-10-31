@@ -7,3 +7,5 @@
 - `pwd`
 - Navigate to `awscli-login/src/integration_tests` in `Cygwin` shell
 - `find bats -type f | xargs -n1 dos2unix`
+- `dos2unix venv/Scripts/activate`
+- `source venv/Scripts/activate`
