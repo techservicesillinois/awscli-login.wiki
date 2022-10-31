@@ -1,0 +1,9 @@
+- `choco install Cygwin`
+- `git config --global core.autocrlf false`
+- `python -m venv venv`
+- `./venv/Scripts/activate`
+- `cd src/integration_tests`
+- `Cygwin`
+- `pwd`
+- Navigate to `awscli-login/src/integration_tests` in `Cygwin` shell
+- `find bats -type f | xargs -n1 dos2unix`
